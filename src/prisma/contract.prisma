@@ -1,21 +1,51 @@
 // use prisma-8
 
 model User {
-  id        Int                @id @default(autoincrement())
+  id        String                @id @onCreate(uuid(7))
   email     String             @unique
-  username  String?
+  password String
   name      String?
-  posts     Post[]
   createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+
+  // Relations
+  movies Movie[] @relation("MovieCreator")
+  watchListItems WatchListItem[]
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+model Movie{
+  id String @id @onCreate(uuid(7))
+  title String
+  overview String?
+  releaseYear Int
+  genres String[] @default([])
+  runtime Int?
+  posterUrl String?
+  createdBy String 
+  createdAt DateTime @default(now()) 
+
+  // Relations
+  creator User @relation("MovieCreator", fields: [createdBy], references: [id], onDelete: Cascade)
+  watchListItems WatchListItem[]
+}
+
+model WatchListItem{
+  id String @id @onCreate(uuid(7))
+  userId String
+  movieId String
+  notes String?
+  rating Int?
+  status WatchListStatus @default(TO_WATCH)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @onUpdate(now())
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  movie Movie @relation(fields: [movieId], references: [id], onDelete: Cascade)
+}
+
+enum WatchListStatus {
+  TO_WATCH
+  WATCHING
+  WATCHED
+  DROPPED
 }
