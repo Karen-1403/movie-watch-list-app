@@ -1,5 +1,5 @@
 import express from "express";
-
+import { connectDB, disconnectDB } from "./prisma/db.ts";
 //Import Routes
 import movieRoutes from "./routes/movieRoutes.js";
 
@@ -12,4 +12,30 @@ const PORT = 5001;
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
+});
+
+// Handle unhandled promise rejections like a database connection error
+process.on(unhandledRejection, (err) => {
+  console.error("Unhandled Rejection:", err);
+  server.close(async () => {
+    await disconnectDB();
+    process.exit(1);
+  });
+});
+
+// Handle uncaught exceptions
+process.on("uncaughtException", async (err) => {
+  console.error("Uncaught Exception:", err);
+  await disconnectDB();
+  process.exit(1);
+});
+
+// Graceful shutdown
+
+process.on("SIGTERM", async () => {
+  console.log("SIGTERM received. Closing server...");
+  server.close(async () => {
+    await disconnectDB();
+    process.exit(0);
+  });
 });
