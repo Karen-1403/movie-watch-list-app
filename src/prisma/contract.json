@@ -720,7 +720,14 @@
                   "id"
                 ]
               },
-              "uniques": []
+              "uniques": [
+                {
+                  "columns": [
+                    "userId",
+                    "movieId"
+                  ]
+                }
+              ]
             }
           },
           "valueSet": {
@@ -739,7 +746,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "b50e9dface7bef2047e26d08f4c2c2682dd4f0ff08589260a4cf1ce81845c143"
+    "storageHash": "887a48a4649185121d1dca41888a291e10113bfca68b8725667a4ef4559af877"
   },
   "execution": {
     "executionHash": "a5f21b8bd686a28b5ceef22adb6102d1695980fdfc188c12525f1b453dab28ea",

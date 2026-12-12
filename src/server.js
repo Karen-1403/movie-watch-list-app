@@ -3,6 +3,7 @@ import { connectDB, disconnectDB } from "./prisma/db.ts";
 //Import Routes
 import movieRoutes from "./routes/movieRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import watchListRoutes from "./routes/watchListRoutes.js";
 
 const app = express();
 
@@ -13,7 +14,7 @@ app.use(express.urlencoded({ extended: true }));
 //API Routes
 app.use("/movies", movieRoutes);
 app.use("/auth", authRoutes);
-
+app.use("/watchlist", watchListRoutes);
 const PORT = 5001;
 
 const server = app.listen(PORT, () => {
