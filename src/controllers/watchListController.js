@@ -1,7 +1,7 @@
 import { db } from "../prisma/db.ts";
 
 const addToWatchList = async (req, res) => {
-  const { movieId, status, rating, notes, userId } = req.body;
+  const { movieId, status, rating, notes } = req.body;
 
   // Verify movie existence
   const movie = await db.orm.public.Movie.where({ id: movieId }).first();
@@ -12,7 +12,7 @@ const addToWatchList = async (req, res) => {
 
   // Check if already added to the watch list
   const existingInWatchList = await db.orm.public.WatchListItem.where({
-    userId,
+    userId: req.user.id,
     movieId,
   }).first();
 
@@ -21,7 +21,7 @@ const addToWatchList = async (req, res) => {
   }
 
   const watchListItem = await db.orm.public.WatchListItem.create({
-    userId,
+    userId: req.user.id,
     movieId,
     status: status || "TO_WATCH",
     rating,
